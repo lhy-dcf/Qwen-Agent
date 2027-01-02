@@ -226,8 +226,11 @@ def read_text_from_file(path: str) -> str:
 
 
 def contains_html_tags(text: str) -> bool:
-    pattern = r'<(p|span|div|li|html|script)[^>]*?'
-    return bool(re.search(pattern, text))
+    # HTML tag names are case-insensitive, and the name must be delimited
+    # (end the tag directly or be followed by whitespace-led attributes) so
+    # that generics like 'List<Pair>' do not start matching as a tag.
+    pattern = r'<(?:p|span|div|li|html|script)(?:\s[^>]*)?>'
+    return bool(re.search(pattern, text, re.IGNORECASE))
 
 
 def get_content_type_by_head_request(path: str) -> str:
